@@ -1,0 +1,74 @@
+<html>
+    <head>
+        <%- include('partials/header1.ejs') %>
+        <link rel="stylesheet" href="/public/css/adminOnly.css">
+    </head>
+    <body>
+        <%- include('partials/navbar1.ejs') %>
+    
+        <div class="page-header">
+            <h2 class="page-title" style="color: green">Administrator Dashboard</h2>
+            
+            <div class="profile-section">
+                <div class="profile-info">
+                    <strong>Welcome admin <%= username %>!</strong>
+                    <a href="/profile/edit" class="update-profile-btn">Update my profile</a>
+                </div>
+                <div class="profile-pic">
+                    <%= username.charAt(0).toUpperCase() %>
+                </div>
+            </div>
+        </div>
+        
+        <div style="padding: 20px;">
+            <p style="color:#00f; text-align: center;line-height: 2;">
+                You are now logged in as an admin and you can: 
+                <br>
+                (i) Review and manage Community Picks submissions 
+                <br>
+                (ii) Manage Feedback and Contact messages submission
+                <br>
+                (iii) Manage user comments on Community Picks
+            </p>
+        </div>
+
+         <div class="dashboard-stats" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;">
+            <div class="stat-card pending">
+                <div class="stat-label">⏳ Pending Picks</div>
+                <div class="stat-number"><%= typeof pendingCount !== 'undefined' ? pendingCount : 0 %></div>
+                <p>Awaiting your review</p>
+                <a href="/admin/pending-reviews" class="stat-link">Review Now</a>
+                <br>
+            </div>
+            
+            <div class="stat-card approved">
+                <div class="stat-label">✅ Approved Picks</div>
+                <div class="stat-number"><%= typeof approvedCount !== 'undefined' ? approvedCount : 0 %></div>
+                <p>Live on Community Picks</p>
+                <a href="/admin/approved-reviews" class="stat-link">View All</a>
+            </div>
+
+            <div class="stat-card contact">
+                <div class="stat-label">📧 Contact Messages</div>
+                <div class="stat-number"><%= typeof contactCount !== 'undefined' ? contactCount : 0 %></div>
+                <p>User feedback received</p>
+                <a href="/admin/contact-messages" class="stat-link">View Messages</a>
+            </div>
+            <div class="stat-card pending">
+                <div class="stat-label">⏳ Pending Comments</div>
+                <div class="stat-number"><%= typeof pendingCommentsCount !== 'undefined' ? pendingCommentsCount : 0 %></div>
+                <p>Awaiting your review</p>
+                <a href="/admin/pending-comments" class="stat-link">Review Now</a>
+            </div>
+
+            <div class="stat-card approved">
+                <div class="stat-label">✅ Approved Comments</div>
+                <div class="stat-number"><%= typeof approvedCommentsCount !== 'undefined' ? approvedCommentsCount : 0 %></div>
+                <p>Live on Community Picks</p>
+                <a href="/admin/approved-comments" class="stat-link">View All</a>
+            </div>
+        </div>
+        
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

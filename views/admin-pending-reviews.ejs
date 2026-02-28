@@ -1,0 +1,86 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/admin-pending-reviews.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+    
+    <div class="admin-container">
+        <a href="/adminOnly" class="back-link">← Back to Dashboard</a>
+        
+        <div class="admin-header">
+            <h1>⏳ Pending Reviews</h1>
+            <p style="color:green; text-align: center;">Review and approve community submissions before they appear on the Community Picks page</p>
+        </div>
+        
+        <% if (locations.length === 0) { %>
+            <div class="no-reviews">
+                <h3>🎉 No pending reviews!</h3>
+                <p>All submissions have been reviewed. Great job!</p>
+            </div>
+        <% } else { %>
+            <% locations.forEach(location => { %>
+                <div class="review-card">
+                    <div class="review-content">
+                        <div class="review-image">
+                            <img src="<%= location.photos[0] %>" alt="<%= location.place %>">
+                        </div>
+                        
+                        <div class="review-details">
+                            <h3><%= location.place %></h3>
+                            
+                            <div class="review-meta">
+                                <strong>Region:</strong> <%= location.region %>
+                            </div>
+                            
+                            <div class="review-meta">
+                                <strong>Rating:</strong> <%= '⭐'.repeat(location.rating) %> (<%= location.rating %>/5)
+                            </div>
+                            
+                            <div class="review-meta">
+                                <strong>Visit Date:</strong> 
+                                <% if (location.visit_date) { 
+                                    const [year, month] = location.visit_date.split('-');
+                                    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                                                        'July', 'August', 'September', 'October', 'November', 'December'];
+                                    const formattedDate = monthNames[parseInt(month) - 1] + ' ' + year;
+                                %>
+                                    <%= formattedDate %>
+                                <% } %>
+                            </div>
+                            
+                            <div class="review-meta">
+                                <strong>Submitted by:</strong> <%= location.username %>
+                            </div>
+                            
+                            <div class="review-meta">
+                                <strong>Submitted on:</strong> <%= new Date(location.created_at).toLocaleString() %>
+                            </div>
+                            
+                            <div class="review-description">
+                                <strong>Description:</strong><br>
+                                <%= location.description %>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <form method="POST" action="/admin/approve/<%= location.id %>" style="display: inline;">
+                                    <button type="submit" class="btn-approve">✓ Approve</button>
+                                </form>
+                                
+                                <form method="POST" action="/admin/reject/<%= location.id %>" 
+                                      style="display: inline;"
+                                      onsubmit="return confirm('Are you sure you want to reject and delete this review? This action cannot be undone.');">
+                                    <button type="submit" class="btn-reject">✗ Reject & Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+    
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

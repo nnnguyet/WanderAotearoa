@@ -1,0 +1,48 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/adminOnly.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <div style="padding: 20px;">
+        <h2 style="color:green; font-size: 25px;">Pending Comments</h2>
+
+        <% if (comments.length === 0) { %>
+            <p>No pending comments!</p>
+        <% } else { %>
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="background:#f2f2f2;">
+                    <th style="padding:10px; border:1px solid #ddd;">User</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Place</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Comment</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Date</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Action</th>
+                </tr>
+                <% comments.forEach(comment => { %>
+                <tr>
+                    <td style="padding:10px; border:1px solid #ddd;"><%= comment.username %></td>
+                    <td style="padding:10px; border:1px solid #ddd;"><%= comment.place %></td>
+                    <td style="padding:10px; border:1px solid #ddd;"><%= comment.comment %></td>
+                    <td style="padding:10px; border:1px solid #ddd;"><%= new Date(comment.created_at).toLocaleDateString('en-NZ') %></td>
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        <form action="/admin/comment-approve/<%= comment.id %>" method="POST" style="display:inline;">
+                            <button type="submit" style="background:green; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Approve</button>
+                        </form>
+                        <form action="/admin/comment-reject/<%= comment.id %>" method="POST" style="display:inline;">
+                            <button type="submit" style="background:red; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </table>
+        <% } %>
+
+        <br>
+        <a href="/adminOnly" style="color:green;">← Back to Dashboard</a>
+    </div>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

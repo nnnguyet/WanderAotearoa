@@ -1,0 +1,94 @@
+<html>
+    <head>
+       <%- include('partials/header1.ejs') %>
+    </head>
+    <body>
+       <%- include('partials/navbar1.ejs') %>
+       
+       <!-- Hero Image -->
+       <div style="padding: 10px 10px">
+            <img class="img2" 
+                  src="/public/images/goodshepherd.jpg" 
+                  alt="Church of the Good Shepherd" 
+                  style="width: 100%; height: 70%; object-fit: cover; object-position: bottom;">
+       </div>
+
+       <!-- About New Zealand Section -->
+       <div class="about-section">
+           <h2 class="title-tribal">🌿 All About New Zealand</h2>
+           <p style="padding-left: 350px" class="readable-text">New Zealand is a peaceful country.</p>
+           <p style="padding-left: 350px" class="readable-text">While Wellington city is the capital of New Zealand, <a href="auckland">Auckland</a> is the commercial hub of the country.</p>
+           <p style="padding-left: 350px" class="readable-text">
+              New Zealand (Māori: Aotearoa, pronounced [aɔˈtɛaɾɔa]) is an island country in the southwestern Pacific Ocean. It consists of two main landmasses—the North Island (Te Ika-a-Māui) and the South Island (Te Waipounamu)—and over 600 smaller islands. It is the sixth-largest island country by area and lies east of Australia across the Tasman Sea and south of the islands of New Caledonia, Fiji, and Tonga. The country's varied topography and sharp mountain peaks, including the Southern Alps (Kā Tiritiri o te Moana), owe much to tectonic uplift and volcanic eruptions. New Zealand's capital city is Wellington, and its most populous city is Auckland.
+           </p>
+           <p style="padding-left: 350px" class="readable-text">
+              The islands of New Zealand were the last large habitable land to be settled by humans. Between about 1280 and 1350, Polynesians began to settle in the islands and subsequently developed a distinctive Māori culture. In 1642, the Dutch explorer Abel Tasman became the first European to sight and record New Zealand. In 1769 the British explorer Captain James Cook became the first European to set foot on and map New Zealand. In 1840, representatives of the United Kingdom and Māori chiefs signed the Treaty of Waitangi, which paved the way for Britain's declaration of sovereignty later that year and the establishment of the Crown Colony of New Zealand in 1841. Subsequently, a series of conflicts between the colonial government and Māori tribes resulted in the alienation and confiscation of large amounts of Māori land. New Zealand became a dominion in 1907; it gained full statutory independence in 1947, retaining the monarch as head of state. Today, the majority of New Zealand's population of around 5.3 million is of European descent; the indigenous Māori are the largest minority, followed by Asians and Pasifika. Reflecting this, New Zealand's culture mainly derives from Māori and early British settlers but has recently broadened from increased immigration. The official languages are English, Māori, and New Zealand Sign Language, with the local dialect of English being dominant.
+           </p>
+       </div>
+
+       <!-- Features Section -->
+        <div class="about-section">
+            <h2 class="title-tribal">🌿 Our purposes</h2>
+        </div>
+       <div class="features">
+            <!-- Explore -->
+           <div class="feature-card">
+               <img src="/public/images/explore.jpg" alt="Explore" class="feature-logo">
+               <p>Discover New Zealand's stunning Great Walks, vibrant cities, and hidden gems. From the mountains to the coast, find your next adventure.</p>
+           </div>
+
+           <!-- Connect -->
+           <div class="feature-card">
+               <img src="/public/images/connect.png" alt="Connect" class="feature-logo">
+               <p>Join a community of travelers and outdoor enthusiasts. Share tips, meet fellow adventurers, and make lasting connections.</p>
+           </div>
+
+           <!-- Share -->
+           <div class="feature-card">
+               <img src="/public/images/share.png" alt="Share" class="feature-logo">
+               <p>Share your experiences, photos, and recommendations. Help others discover the best of New Zealand through your stories.</p>
+           </div>
+       </div>
+
+       <!-- Categories Section -->
+       <section class="categories-section">
+           <h2 class="title-tribal">🌿 Start Exploring</h2>
+           <div class="categories">
+               <!-- Great Walks -->
+               <a href="/greatwalks" class="category-card">
+                   <div class="category-header great-walks">
+                       <img src="/public/images/milford-track.jpg" alt="Great Walks" style="width: 100%; height: 100%;">
+                   </div>
+                   <div class="category-content">
+                       <h3>Great Walks</h3>
+                       <p>Multi-day tracks through spectacular landscapes</p>
+                   </div>
+               </a>
+
+               <!-- Cities & Towns -->
+               <a href="/cities-and-towns" class="category-card">
+                   <div class="category-header cities-towns">
+                       <img src="/public/images/auckland.jpg" alt="Great Walks" style="width: 100%; height: 100%;">
+                   </div>
+                   <div class="category-content">
+                       <h3>Cities & Towns</h3>
+                       <p>Explore vibrant urban destinations</p>
+                   </div>
+               <!-- Community Picks -->
+               <a href="/favourite-places" class="category-card">
+                   <div class="category-header community-picks">
+                       <img src="/public/images/bridalveilfalls_orientation.jpg" alt="Great Walks" style="width: 100%; height: 100%;">
+                   </div>
+                   <div class="category-content">
+                       <h3>Community Picks</h3>
+                       <p>Local favorites and hidden gems</p>
+                   </div>
+               </a>
+
+               </a>
+           </div>
+       </section>
+       
+       <%- include('partials/footer.ejs') %>
+    </body>
+</html>

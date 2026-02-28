@@ -1,0 +1,93 @@
+<html>
+    <head>
+         <%- include('partials/header1.ejs') %>
+         <style>
+            .container label {
+                display: block;
+                margin-top: 10px;
+            }
+            .container input[type="place"],
+            .container input[type="region"],
+            .container input[type="when"], 
+            .container input[type="hidden"],
+            .container input[type="description"]  
+            {
+                display: block;
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ccc;
+                box-sizing: border-box;
+            }
+            input[type="month"] {
+                border: none;
+                outline: none;
+                margin-top: 4px;
+                padding: 12px;
+                width: 100%;
+            }
+        </style>
+    </head>
+    <body>
+         <%- include('partials/navbar1.ejs') %>
+        <h1>🌿 Wander Aotearoa Picks</h1>
+        <p style="text-align: center">Share your favorite places of New Zealand</p>       
+
+         <div class="container">
+            
+            <form action="/add-a-place" method="post" enctype="multipart/form-data">
+                <label for="place">Place name</label>
+                <input type="text" id="place" name="place" required placeholder="Enter the place name.. e.g. Milford Sound">
+
+                <label for="region">Region</label>
+                    <select id="region" name="region" required>
+                        <option value="">Select an island</option>
+                        <option value="North Island">North Island</option>
+                        <option value="South Island">South Island</option>
+                        <option value="Other islands">Other islands</option>
+                    </select>
+                
+                <label for="visit_date">When did you visit this place?</label>
+                <input type="month" id="visit_date" name="visit_date" required>
+                    
+                <label>Rating</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1" onclick="setRating(1)">★</span>
+                        <span class="star" data-rating="2" onclick="setRating(2)">★</span>
+                        <span class="star" data-rating="3" onclick="setRating(3)">★</span>
+                        <span class="star" data-rating="4" onclick="setRating(4)">★</span>
+                        <span class="star" data-rating="5" onclick="setRating(5)">★</span>
+                    </div>
+                    <input type="hidden" id="rating" name="rating" required>
+                
+                <label for="description">Why do you like this place? *</label>
+                <textarea id="description" name="description" placeholder="Share what makes this place special to you.." style="height:150px"></textarea>
+                
+                <label for="photo">Upload a photo of this place</label>
+                <input type="file" id="photo" name="photo" accept="image/*" multiple required>
+                <small style="color: gray;">You can select up to 5 photos · Maximum 5MB each</small>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <script>
+            let selectedRating = 0;
+
+            function setRating(rating) {
+                selectedRating = rating;
+                document.getElementById('rating').value = rating;
+                
+                const stars = document.querySelectorAll('.star');
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+            }
+        </script>
+
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

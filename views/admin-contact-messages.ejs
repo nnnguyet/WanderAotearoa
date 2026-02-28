@@ -1,0 +1,90 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/admin-contact-messages.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+    
+    <div class="admin-container">
+        <a href="/adminOnly" class="back-link">← Back to Dashboard</a>
+        
+        <div class="admin-header">
+            <h1>📧 Contact Messages</h1>
+            <p style="text-align: center;">Manage user feedback and contact form submissions</p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number"><%= messages.length %></div>
+                <div class="stat-label">Total Messages</div>
+            </div>
+            <div class="stat-item pending">
+                <div class="stat-number"><%= messages.filter(m => m.status === 'pending').length %></div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-item replied">
+                <div class="stat-number"><%= messages.filter(m => m.status === 'replied').length %></div>
+                <div class="stat-label">Replied</div>
+            </div>
+        </div>
+        
+        <% if (messages.length === 0) { %>
+            <div class="no-messages">
+                <h3>No messages received yet</h3>
+                <p>Contact form submissions will appear here</p>
+            </div>
+        <% } else { %>
+            <% messages.forEach(message => { %>
+                <div class="message-card <%= message.status || 'pending' %>">
+                    <div class="message-header">
+                            <h3 style="font-size: 22px;"><%= message.firstname %> <%= message.lastname %></h3>
+                            <span class="status-badge <%= message.status || 'pending' %>">
+                                <%= message.status === 'replied' ? '✓ Replied' : '⏳ Pending' %>
+                            </span>
+                    </div>
+                            <div class="message-meta">
+                                <strong>Email:</strong> <%= message.email %>
+                            </div>
+                            <div class="message-meta">
+                                <strong>Country:</strong> <%= message.country %>
+                            </div>
+                            <div class="message-meta">
+                                <strong>Submitted:</strong> <%= message.created_at ? new Date(message.created_at).toLocaleString() : 'N/A' %>
+                            </div>
+                            <% if (message.status === 'replied' && message.replied_by) { %>
+                            <div class="message-meta">
+                                <strong>Replied by:</strong> <%= message.replied_by %> 
+                                <% if (message.reply_date) { %>
+                                    on <%= new Date(message.reply_date).toLocaleString() %>
+                                <% } %>
+                            </div>
+                            <% } %>
+
+                                       
+                    <div class="message-content">
+                        <strong>Message:</strong><br>
+                        <%= message.message %>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <% if (message.status !== 'replied') { %>
+                        <form method="POST" action="/admin/message-replied/<%= message.id %>" style="display: inline;">
+                            <button type="submit" class="btn-replied">✓ Mark as Replied</button>
+                        </form>
+                        <% } %>
+                        
+                        <% if (message.status === 'replied') { %>
+                        <form method="POST" action="/admin/message-pending/<%= message.id %>" style="display: inline;">
+                            <button type="submit" class="btn-pending">↩ Mark as Pending</button>
+                        </form>
+                        <% } %>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+    
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<html>
+    <head>
+        <%- include('partials/header1.ejs') %>
+        <link rel="stylesheet" href="/public/css/membersOnly.css">
+    </head>
+    <body>
+        <%- include('partials/navbar1.ejs') %>
+
+        <div class="page-header">
+            <h2 class="page-title" style="color:green">Members only page</h2>
+            
+            <div class="profile-section">
+                <div class="profile-info">
+                    <strong>Welcome <%= firstname %>!</strong>
+                    <a href="/profile/edit" class="update-profile-btn">Update my profile</a>
+                </div>
+                <div class="profile-pic">
+                    <%= username.charAt(0).toUpperCase() %>
+                </div>
+            </div>
+        </div>
+        
+        <div style="padding: 20px;">
+            <p style="color:#00f; margin-left: 600px" class="readable-text">
+                Welcome to a Members only page. You are now logged in.
+            </p>
+            
+            <p class="readable-text">
+                <h6>A space for deeper connection, shared growth, and meaningful contribution.</h6>
+                Welcome to the heart of our community — a dedicated space created for those who want to go further, learn more, and take part in shaping what we’re building together.
+                This area is designed to give you more than just access. It gives you belonging.
+                <br>
+                <br>
+                <h6>As a member, you’re not just observing. You’re participating.</h6>
+                You’re helping us build something grounded in curiosity, connection, and generosity.
+                <br>
+                <br>
+                Thank you for being part of this journey.
+            </p>
+
+            <div class="circle-container">
+                <img src="/public/images/explore.jpg" alt="explore" style="width: 185px; height:auto" class="photo"> </a>
+                <img src="/public/images/connect.png" alt="connect" style="width: 250px; height:auto" class="photo"> </a>
+                <img src="/public/images/share.png" alt="share" style="width: 210px; height:auto" class="photo"> </a>
+            </div>
+        </div>
+
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

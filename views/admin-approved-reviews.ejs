@@ -1,0 +1,67 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/admin-approved-reviews.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+    
+    <div class="admin-container">
+        <a href="/adminOnly" class="back-link">← Back to Dashboard</a>
+        
+        <div class="admin-header">
+            <h1 style="color:white">✅ Approved Reviews</h1>
+            <p style="text-align: center; color:white">These reviews are currently live on the Community Picks page</p>
+        </div>
+        
+        <% if (locations.length === 0) { %>
+            <div class="no-reviews">
+                <h3>No approved reviews yet</h3>
+                <p>Start by reviewing pending submissions!</p>
+            </div>
+        <% } else { %>
+            <% locations.forEach(location => { %>
+                <div class="review-card">
+                    <div class="review-content">
+                        <div class="review-image">
+                            <img src="<%= location.photos[0] %>" alt="<%= location.place %>">
+                        </div>
+                        
+                        <div class="review-details">
+                            <h3><%= location.place %></h3>
+                            
+                            <div class="review-meta">
+                                <strong>Region:</strong> <%= location.region %>
+                            </div>
+                            
+                            <div class="review-meta">
+                                <strong>Rating:</strong> <%= '⭐'.repeat(location.rating) %> (<%= location.rating %>/5)
+                            </div>
+                            
+                            <div class="review-meta">
+                                <strong>Submitted by:</strong> <%= location.username %>
+                            </div>
+                            
+                            <% if (location.reviewed_by) { %>
+                            <div class="review-meta">
+                                <strong>Approved by:</strong> <%= location.reviewed_by %> 
+                                <% if (location.review_date) { %>
+                                    on <%= new Date(location.review_date).toLocaleString() %>
+                                <% } %>
+                            </div>
+                            <% } %>
+                            
+                            <div class="review-description">
+                                <strong>Description:</strong><br>
+                                <%= location.description %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+    
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

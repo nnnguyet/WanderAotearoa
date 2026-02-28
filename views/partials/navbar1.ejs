@@ -1,0 +1,95 @@
+<nav class="navbar navbar-expand-sm bg-darkgreen">
+    <a href="/">
+      <img src="/public/images/wander-aotearoa.png" 
+        alt="Wander Aotearoa logo" 
+        class="logo" />
+    </a>
+    <div class="container-fluid">
+        <ul class="navbar-nav ms-5">
+            <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link" href="/aboutus">About us</a>
+            </li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#">Places to visit</a>
+    
+                <!-- Menu dropdown -->
+                <div class="mega-menu">
+                <div class="mega-menu-column">
+                    <h3>Popular places</h3>
+                    <ul>
+                        <li><a href="/greatwalks">Great Walks</a></li>
+                        <li><a href="/cities-and-towns">Cities and towns</a></li>
+                        <li><a href="/auckland">Auckland</a></li>
+                        <li><a href="/glaciers">Glaciers</a></li>
+                        <li><a href="#">Hiking and walking tracks</a></li>
+                        <li><a href="/national-parks">National parks</a></li>         
+                    </ul>
+                </div>
+                
+                <div class="mega-menu-column">
+                    <h3>Explore all places to visit</h3>
+                    <ul>
+                        <li><a href="/north-island">North Island</a></li>
+                        <li><a href="/south-island">South Island</a></li>
+                        <li><a href="/other-islands">Other islands</a></li>
+                        <li><a href="#">Explore by map</a></li>
+                    </ul>
+                </div>
+                </div>
+            </li>
+             
+             <li class="nav-item">
+                <a class="nav-link" href="/favourite-places">Community picks</a>
+            </li> 
+
+<!-- Conditional menu items based on login status and role -->
+<% if (loggedin) { %>
+    <% if (isAdmin) { %>
+    <!-- Menu for administrator only -->
+            <li class="nav-item">
+                <a class="nav-link" href="/adminOnly">Administrator Dashboard</a>
+            </li>
+    <% } else { %>
+    <!-- Menu for registered users -->
+            <li class="nav-item">
+                <a class="nav-link" href="/membersOnly">My profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/my-picks">My Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/add-a-place">Submit your pick</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/contactus">Contact us</a>
+            </li>
+    <% } %>
+<% } else { %>
+    <!-- Menu for unauthenticated users -->        
+            <li class="nav-item">
+                <a class="nav-link" href="/contactus">Contact us</a>
+            </li>
+<% } %>        
+        </ul>
+    <!-- Right side: Login/User info -->
+        <ul class="navbar-nav ms-auto">
+            <% if (loggedin) { %>
+                <li class="nav-item">
+                    <span class="nav-link" style="color: #fff;">Hi, <%= username %>!</span>
+                </li>
+                <li class="nav-item" style="margin-right: 0px;">
+                    <a class="nav-link" href="/logout">Logout</a>
+                </li>
+            <% } else { %>
+                <li class="nav-item">
+                    <a class="nav-link" href="/login">Login/Register</a>
+                </li>
+            <% } %>
+        </ul>
+    </div>
+</nav>

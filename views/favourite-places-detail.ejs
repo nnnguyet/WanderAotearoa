@@ -1,0 +1,46 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <div style="max-width: 1000px; margin: 30px auto; padding: 20px;">
+        <a href="/favourite-places" style="color:green;">← Back to Community Picks</a>
+        <br><br>
+        <img src="<%= location.photos[0] %>" style="width:100%; height:50%; border-radius:8px;">
+        <h2 style="text-align: center;"><%= location.place %></h2>
+        <p><strong>Region:</strong> <%= location.region %></p>
+        <p style="line-height: 1.6; margin-top: 10px;"><%= location.description %></p>
+        <p><strong>Rating:</strong> <%= '⭐'.repeat(location.rating) %></p>
+        <p style="line-height:1.6;"><strong>Visit time:</strong> <%= location.visit_date %></p>
+        <p style="color:gray; font-size:13px; line-height: 1.6;">Submitted by: <%= location.username %> on <%= new Date(location.created_at).toLocaleString('en-NZ') %></p>
+
+        <h4>Comments</h4>
+        <% if (comments.length === 0) { %>
+            <p>No comments yet. Be the first!</p>
+        <% } else { %>
+            <% comments.forEach(comment => { %>
+                <div style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px; line-height:1.6; overflow:hidden;">
+                    <strong><%= comment.username %></strong>
+                    <p style="word-wrap: break-word; line-height: 1.6;"><%= comment.comment %></p>
+                    <small style="color:gray;"><%= new Date(comment.created_at).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' }) %></small>
+                </div>
+            <% }) %>
+        <% } %>
+
+        <% if (loggedin) { %>
+            <h4 style="font-size: 23px;">Leave a Comment</h4>
+            <form action="/place/<%= location.id %>/comment" method="POST">
+                <textarea name="comment" rows="3" style="width:100%; padding:10px;" placeholder="Write your comment..."></textarea>
+                <button type="submit" style="background:#04AA6D; color:white; padding:10px 20px; border:none; border-radius:5px; margin-top:10px;">Submit</button>
+            </form>
+        <% } else { %>
+            <p>Please <a href="/login">log in</a> to leave a comment.</p>
+        <% } %>
+
+    </div>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

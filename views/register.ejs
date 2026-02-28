@@ -1,0 +1,46 @@
+<html>
+  <head>
+   <%- include('partials/header1.ejs') %>
+  </head>
+  <body>
+      <%- include('partials/navbar1.ejs') %>
+
+      <h1>Register</h1>
+      <p style="text-align: center;">Please fill in this form to create an account</p>
+
+      <form action="/register" method="post">
+        <div class="container">
+          
+          <label for="username"><b>Username</b></label>
+          <input type="text" placeholder="Enter username" name="username" required>
+
+          <label for="email"><b>Email</b></label>
+          <input type="text" placeholder="Enter your Email" name="email" required>
+
+          <label for="username"><b>First name</b></label>
+          <input type="text" placeholder="Enter your First name" name="firstname" required>
+
+          <label for="email"><b>Last name</b></label>
+          <input type="text" placeholder="Enter your Last name" name="lastname" required>
+
+          <label for="password"><b>Password</b></label>
+          <input type="password" placeholder="Enter Password" name="password" required>
+
+          <label for="password-repeat"><b>Repeat Password</b></label>
+          <input type="password" placeholder="Repeat Password" name="passwordrepeat" required>
+
+          <label>
+            <input type="checkbox" checked="checked" name="remember" style="margin-bottom:15px"> Remember me
+          </label>
+
+          <p class="readable-text">By creating an account, you agree to <a href="#" style="color:dodgerblue"> Wander Aotearoa Privacy & Terms</a></p>
+
+          <div class="clearfix">
+            <button type="submit" class="registerbtn">Register</button>
+            <button type="button" class="cancelbtn" onclick="window.location.href='/'">Cancel</button> 
+          </div>
+        </div>
+      </form>
+      <%- include('partials/footer.ejs') %>
+    </body>
+</html>

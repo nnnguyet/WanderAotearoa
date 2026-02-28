@@ -1,0 +1,104 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Great Walks</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  
+</head>
+
+<body>
+  <%- include('partials/header1.ejs') %>
+  <%- include('partials/navbar1.ejs') %>
+  <div style="padding: 10px 10px">
+  <img class="img2" src="/public/images/greatwalksofnewzealand.jpg" alt="Great Walks" style="width: 100%; height: 70%; object-fit: cover; object-position: bottom;">
+  <p class="readable-text">
+    The Great Walks of New Zealand are a series of premier multi‑day hiking tracks that showcase some of the most spectacular landscapes in Aotearoa. Managed by the Department of Conservation, these trails are carefully maintained to provide safe, accessible experiences through national parks, coastal regions, alpine passes, and remote wilderness areas. Each walk highlights the country’s unique natural beauty, from towering mountains to lush native forests and crystal‑clear rivers.
+    Spread across both the North and South Islands, the Great Walks offer a diverse range of environments and challenges. 
+  </p>
+  <p class="readable-text">
+    Walkers can explore volcanic terrain on the Tongariro Northern Circuit, follow the dramatic coastline of the Abel Tasman Coast Track, or journey deep into Fiordland on the world‑famous Milford and Routeburn Tracks. Whether you’re looking for a gentle coastal journey or a rugged alpine adventure, each trail delivers its own unforgettable experience.
+  </p>
+  <p class="readable-text">
+  These walks are not only about scenery—they also offer an opportunity to connect with New Zealand’s history, culture, and wildlife. Along the tracks, visitors may encounter native birds, hear stories of early explorers, or learn about the significance of the land to local Māori communities. With a reputation for world‑class beauty and well‑maintained facilities, the Great Walks remain one of the best ways to explore the heart of Aotearoa.
+  </p>
+  </div>
+
+  <!-- North Island Section -->
+  <h2 class="title-tribal">North Island Great Walks</h2>
+  <div class="grid north-grid">
+    <div class="grid-sizer"></div>
+    <% greatwalks.filter(walk => walk.region === 'North Island').forEach(function(data) { %>
+      <div class="grid-item">
+        <h3><%= data.greatwalksname %></h3>
+        
+<!-- Image is clickable; no slug text visible -->
+    
+<a class="card-link"
+    href="/walks/<%= data.slug %>"
+    aria-label="Open <%= data.greatwalksname %> page">
+    <img class="card-img" src="<%= data.image %>" alt="<%= data.greatwalksname %>">
+</a>
+
+        <p>Length: <%= data.length_km %></p>
+        <p>Duration: <%= data.duration %></p>
+        <p>Grade: <%= data.grade %></p>
+        <p>Trekking season: <%= data.trekkingseason %></p>
+      </div>
+    <% }); %>
+  </div>
+
+  <!-- South Island Section -->
+  <h2 class="title-tribal">South Island Great Walks</h2>
+  <div class="grid south-grid">
+    <div class="grid-sizer"></div>
+    <% greatwalks.filter(walk => walk.region === 'South Island').forEach(function(data) { %>
+      <div class="grid-item">
+        <h3><%= data.greatwalksname %></h3>
+
+<!-- Image is clickable -->
+    
+<a class="card-link"
+    href="/walks/<%= data.slug %>"
+    aria-label="Open <%= data.greatwalksname %> page">
+    <img class="card-img" src="<%= data.image %>" alt="<%= data.greatwalksname %>">
+</a>
+
+        <p>Length: <%= data.length_km %></p>
+        <p>Duration: <%= data.duration %></p>
+        <p>Grade: <%= data.grade %></p>
+        <p>Trekking season: <%= data.trekkingseason %></p>
+      </div>
+    <% }); %>
+  </div>
+
+<!-- Masonry + imagesLoaded scripts -->
+  <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+  <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+
+  <script>
+    // Initialize Masonry for North Island grid
+    var northGrid = document.querySelector('.north-grid');
+    var msnryNorth = new Masonry(northGrid, {
+      itemSelector: '.grid-item',
+      columnWidth: '.grid-sizer',
+      percentPosition: true
+    });
+    imagesLoaded(northGrid).on('progress', function() {
+      msnryNorth.layout();
+    });
+
+    // Initialize Masonry for South Island grid
+    var southGrid = document.querySelector('.south-grid');
+    var msnrySouth = new Masonry(southGrid, {
+      itemSelector: '.grid-item',
+      columnWidth: '.grid-sizer',
+      percentPosition: true
+    });
+    imagesLoaded(southGrid).on('progress', function() {
+      msnrySouth.layout();
+    });
+  </script>  
+
+  <%- include('partials/footer.ejs') %>
+</body>
+</html>

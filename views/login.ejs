@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <%- include('partials/header1.ejs') %>
+    </head>
+    <body>
+        <%- include('partials/navbar1.ejs') %>
+
+        <h1>If you have registered, please log in</h1>
+
+        <form action="/auth" method="post" style="max-width: 400px; margin: 0 auto;">
+        
+        <div class="container">
+            <label for="username"><b>Username</b></label>
+            <input type="text" placeholder="Enter Username" name="username" required>
+
+            <label for="password"><b>Password</b></label>
+            <input type="password" placeholder="Enter Password" name="password" required>
+
+            <button type="submit">Login</button>
+            <label>
+            <input type="checkbox" checked="checked" name="remember"> Remember me
+            </label>
+        </div>
+
+        <div class="container" style="background-color:#f1f1f1">
+            <button type="button" class="cancelbtn" onclick="window.location.href='/'">Cancel</button>
+            <span class="psw"><a href="#">Forgot password?</a></span>
+        </div>
+        
+        </form>
+        
+        <br>
+            <h1>If you have not registered, please <a href="register">Register</a></h1>
+        <%- include('partials/footer.ejs') %>   
+    </body>
+</html>

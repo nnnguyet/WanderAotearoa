@@ -1,0 +1,117 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/community-picks.css">
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    <% locations.forEach(location => { %>
+        <% if (location.photos.length > 1) { %>
+        setInterval(function() {
+            const slides = document.querySelectorAll('.slide-<%= location.id %>');
+            let current = [...slides].findIndex(s => s.style.display !== 'none');
+            slides[current].style.display = 'none';
+            slides[(current + 1) % slides.length].style.display = 'block';
+        }, 3000);
+        <% } %>
+    <% }) %>
+});
+</script>
+   <%- include('partials/navbar1.ejs') %>
+
+    <h5 style="font-weight: bold;" class="title-tribal">🌿 Community Picks</h5>
+    <p class="readable-text" style="margin-left: 40px;"> Community Picks is where real voices shape the story of every place on our map. 
+        Visitors and locals share their honest experiences—what they loved, what surprised them, and what they’d skip next time. 
+        Whether it’s a hidden gem, an overrated stop, or a spot that deserves more attention, every review helps others explore with confidence. 
+        To keep the space genuine and respectful, only logged‑in users can leave reviews. 
+        This ensures each contribution comes from a real person and helps maintain a helpful, trustworthy community.
+        Browse freely, discover new favourites, and when you’re ready to add your own perspective, sign in and share your experience. 
+        Your insight might be exactly what someone else needs on their next adventure.
+    </p>
+
+        <!-- Filter Bar -->
+    <div class="filter-bar">
+        <form method="GET" action="/favourite-places">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="search">Search Location Name:</label>
+                    <input type="text" id="search" name="search" placeholder="Enter location name..." value="<%= search || '' %>">
+                </div>
+
+                <div class="filter-group">
+                    <label for="region">Filter by Region:</label>
+                    <select id="region" name="region">
+                        <option value="">All Regions</option>
+                        <option value="North Island" <%= region === 'North Island' ? 'selected' : '' %>>North Island</option>
+                        <option value="South Island" <%= region === 'South Island' ? 'selected' : '' %>>South Island</option>
+                        <option value="Other islands" <%= region === 'Other islands' ? 'selected' : '' %>>Other islands</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="rating">Minimum Rating:</label>
+                    <select id="rating" name="rating">
+                        <option value="">All Ratings</option>
+                        <option value="5" <%= rating === '5' ? 'selected' : '' %>>⭐⭐⭐⭐⭐ (5 stars)</option>
+                        <option value="4" <%= rating === '4' ? 'selected' : '' %>>⭐⭐⭐⭐ (4+ stars)</option>
+                        <option value="3" <%= rating === '3' ? 'selected' : '' %>>⭐⭐⭐ (3+ stars)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="submitted_by">Filter by User:</label>
+                    <input type="text" id="submitted_by" name="submitted_by" placeholder="Enter username..." value="<%= submitted_by || '' %>">
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="submit" class="btn-filter">Apply Filters</button>
+                    <a href="/favourite-places" class="btn-clear" style="text-decoration: none; display: inline-block; line-height: 1.5;">Clear Filters</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div style="padding: 0px;">
+        <% if (locations.length === 0) { %>
+            <h4 style="margin-left: 40px;">No places submitted yet. Be the first to share your favourite place!</h4>
+        <% } else { %>
+            <div class="grid">
+                <% locations.forEach(location => { %>
+                    <div class="grid-item">
+                        <div style="position:relative;">
+                            <% location.photos.forEach((photo, index) => { %>
+                                <img src="<%= photo %>" class="slide-<%= location.id %>" 
+                                    style="width:100%; border-radius:8px; <% if(index !== 0){ %>display:none; <% } %>">
+                            <% }) %>
+                        </div>
+                        <h4><%= location.place %></h4>
+                        <p style="padding:0px"><strong>Region:</strong> <%= location.region %></p>
+                        <p><strong>Rating:</strong> <%= '⭐'.repeat(location.rating) %></p>
+                        <p><strong>Visit time:</strong> 
+                            <% if (location.visit_date) { 
+                                const [year, month] = location.visit_date.split('-');
+                                const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                                                    'July', 'August', 'September', 'October', 'November', 'December'];
+                                const formattedDate = monthNames[parseInt(month) - 1] + ' ' + year;
+                            %>
+                                <%= formattedDate %>
+                            <% } %>
+                        </p>
+
+                        <p class="readable-text" style="padding-left: 0px;"><%= location.description %></p>
+                        <p style="font-size: 13px; color: gray;">Submitted by: <%= location.username %> on <%= new Date(location.created_at).toLocaleString('en-NZ') %></p>
+                        <a href="/place/<%= location.id %>" class="view-details-link">View Details & Comments</a>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+    
+    <div style="text-align: center; margin: 30px;">
+        <a href="/add-a-place" 
+           style="background-color: #04AA6D; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px;">
+           Submit Your Pick</a>
+    </div>
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>
